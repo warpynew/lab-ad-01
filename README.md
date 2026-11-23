@@ -3,7 +3,7 @@
 > **Simulation professionnelle | Portfolio systèmes et réseaux**  
 > **Entreprise fictive :** NovaTech Services | **Début du scénario :** 23 novembre 2026  
 > **Niveau :** junior → intermédiaire | **Durée indicative :** 18–25 h  
-> **Environnement :** GNS3 + Windows Server + client Windows | **Matériel :** PC hôte de 32 Go RAM
+> **Environnement :** GNS3 Desktop + Oracle VirtualBox + Windows Server 2025 + Windows 10 Pro | **Matériel :** Windows 11 hôte, 32 Go de RAM
 
 ## 1. Ordre de mission
 
@@ -41,13 +41,13 @@ flowchart TD
 
 | Équipement | Système / rôle | Adresse | RAM indicative |
 |---|---|---|---:|
-| FW-01 | Routeur Linux / OPNsense | 10.20.0.1 (LAN) | 2 Go |
+| FW-01 | Routeur Linux (VirtualBox), OPNsense en option | 10.20.0.1 (LAN) | 2 Go |
 | DC-01 | Windows Server 2025, AD DS, DNS, DHCP | 10.20.0.10/24 | 4 Go |
 | FS-01 | Windows Server 2025, fichiers | 10.20.0.20/24 | 4 Go |
-| PC-01 | Windows 10/11 Pro, joint au domaine | DHCP | 4 Go |
-| GNS3 VM | Facultative selon l'intégration | Selon GNS3 | 2 Go |
+| PC-01 | Windows 10 Pro 22H2, joint au domaine (VirtualBox) | DHCP | 4 Go |
+| GNS3 VM | Non requise pour le LAN initial ; optionnelle pour les appliances/NAT GNS3 | Selon GNS3 | 2 Go |
 
-**Budget indicatif :** 16 Go alloués, restant pour l'hôte : environ 16 Go. Mesurer la consommation réelle. Démarrer seulement DC-01 et PC-01, puis ajouter FS-01 et FW-01 selon les étapes.
+**Budget indicatif :** DC-01 (4 Go) + FS-01 (4 Go) + PC-01 (4 Go) + FW-01 (2 Go) = **14 Go** de RAM allouée, hors GNS3 VM. Avec une GNS3 VM facultative à 2 Go : **16 Go**. Préserver de la mémoire pour Windows hôte, VirtualBox et GNS3. Démarrer DC-01 et PC-01 en priorité, puis ajouter FS-01 et FW-01 selon les étapes.
 
 - **Réseau LAN :** `10.20.0.0/24`
 - **Passerelle :** `10.20.0.1`
@@ -55,6 +55,44 @@ flowchart TD
 - **DNS des clients :** `10.20.0.10`
 - **Nom de domaine de laboratoire :** `ad.novatech.test`
 - Le laboratoire doit rester isolé du réseau domestique ; ne jamais exposer AD DS directement sur Internet.
+
+## 2.1. Plateforme d'exécution : GNS3 Desktop + VirtualBox
+
+**Hôte :** Windows 11 (32 Go RAM). **Hyperviseur unique pour ce lab :** Oracle VirtualBox. Les équipements Windows et FW-01 sont des VM VirtualBox ; SW-01 est le commutateur Ethernet intégré à GNS3 Desktop. VMware n'est pas nécessaire.
+
+### Préparer les VM
+
+| VM | vCPU de départ | RAM | Disque virtuel dynamique | Adaptateurs réseau |
+|---|---:|---:|---:|---|
+| DC-01 | 2 | 4 Go | 60 Go | 1 interface LAN GNS3 |
+| FS-01 | 2 | 4 Go | 60 Go (ajouter un disque de données si nécessaire) | 1 interface LAN GNS3 |
+| PC-01 | 2 | 4 Go | 50 Go | 1 interface LAN GNS3 |
+| FW-01 | 1–2 | 2 Go | 16 Go | 2 interfaces : WAN + LAN |
+
+Ces valeurs sont des **points de départ**, non des performances garanties. Utiliser des disques à allocation dynamique, garder de l'espace libre sur l'hôte et mesurer l'utilisation réelle de RAM/CPU/disque. Prévoir les licences ou versions d'évaluation appropriées pour les OS Windows.
+
+### Intégration à GNS3
+
+1. Installer Oracle VirtualBox et GNS3 Desktop ; vérifier que les VM démarrent individuellement dans VirtualBox.
+2. Dans GNS3 : **Edit → Preferences → VirtualBox → VirtualBox VMs → New**, sélectionner chaque VM existante.
+3. Vérifier les adaptateurs disponibles dans les propriétés des nœuds et connecter les interfaces **LAN** au switch **SW-01**. GNS3 gère les connexions de topologie, VirtualBox les paramètres matériels.
+4. Éviter les connexions **Bridged** au LAN domestique ; ne pas raccorder le DHCP du laboratoire à un réseau réel.
+5. Tester d'abord **DC-01 ↔ PC-01** sur le même commutateur, sans WAN ; ajouter FS-01, puis FW-01.
+6. Documenter dans `architecture/network-plan.md` le nom de chaque adaptateur, le réseau associé, l'adresse MAC et l'adresse IP observée.
+
+### Réseau isolé et accès Internet
+
+**Phase initiale, sans Internet :** SW-01 relie DC-01, FS-01 et PC-01 dans un LAN virtuel fermé (`10.20.0.0/24`). DC-01 a `10.20.0.10/24` et utilise son DNS `10.20.0.10` ; FS-01 utilise `10.20.0.20/24`, DNS `10.20.0.10` ; PC-01 reçoit son IP par le DHCP de DC-01. **Laisser la passerelle vide** tant que FW-01 n'est pas en service. Le DHCP de DC-01 doit être le **seul serveur DHCP** du LAN.
+
+**Phase WAN (optionnelle) :** ajouter FW-01 avec une carte LAN `10.20.0.1/24` vers SW-01 et une carte WAN vers un réseau NAT dédié ; activer routage/NAT et filtrage sur FW-01, puis annoncer `10.20.0.1` comme passerelle DHCP. Les clients AD conservent exclusivement `10.20.0.10` comme DNS. Ne jamais exposer les ports du contrôleur de domaine au réseau domestique ou à Internet. Le nœud NAT propre à GNS3 peut nécessiter la GNS3 VM / un serveur approprié : ne pas confondre **NAT VirtualBox** et **nœud NAT GNS3**.
+
+**Tests de validation :** de PC-01, contrôler `ipconfig /all`, `ping 10.20.0.10`, `nslookup ad.novatech.test 10.20.0.10` après déploiement du DNS, puis tester séparément l'accès externe **uniquement** si FW-01 a été ajouté.
+
+### Précaution Windows 10 en 2026
+
+Utiliser **Windows 10 Pro 22H2**, et non l'édition Home (qui ne peut pas rejoindre un domaine AD). Le support standard de Windows 10 a pris fin le **14 octobre 2025**. Pour ce lab en 2026, garder PC-01 **isolé**, éviter toute navigation ou utilisation quotidienne depuis cette VM et ne l'exposer au réseau extérieur que ponctuellement, sous contrôle, avec les mises à jour de sécurité applicables (programme ESU si éligible). Ce choix est adapté à une maquette pédagogique, **pas** à une recommandation de déploiement de nouveaux postes professionnels.
+
+**Références :** [GNS3, intégration VirtualBox](https://docs.gns3.com/docs/emulators/which-emulators-should-i-use) · [GNS3, nœud NAT](https://docs.gns3.com/docs/using-gns3/advanced/the-nat-node) · [Microsoft, fin de support Windows 10](https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025).
 
 ## 3. Cahier des charges
 
@@ -72,10 +110,10 @@ flowchart TD
 ## 4. Missions (checklist)
 
 ### M01 — Concevoir et préparer le réseau (2–3 h)
-- [ ] Installer/préparer les VM du laboratoire.
-- [ ] Construire la topologie GNS3.
+- [ ] Installer/préparer les VM VirtualBox (Windows Server 2025, Windows 10 Pro 22H2, routeur Linux).
+- [ ] Construire la topologie dans GNS3 Desktop et intégrer les VM par **Edit → Preferences → VirtualBox → VirtualBox VMs**.
 - [ ] Attribuer les adresses statiques et vérifier les routes.
-- [ ] Vérifier l'isolation vis-à-vis du réseau domestique.
+- [ ] Vérifier l'isolation vis-à-vis du réseau domestique, sans pont réseau vers le LAN physique.
 - [ ] Documenter les interfaces, IP, masques et passerelles.
 
 **Preuves :** schéma, plan IP, résultats `ipconfig /all`, `ping`, `Test-NetConnection`.
@@ -99,8 +137,8 @@ flowchart TD
 **Preuves :** export des OU, utilisateurs et groupes ; matrice des droits.
 
 ### M04 — Intégrer le poste client (2 h)
-- [ ] Configurer DHCP et ses options utiles.
-- [ ] Joindre PC-01 au domaine.
+- [ ] Configurer DHCP et ses options utiles ; vérifier qu'aucun DHCP VirtualBox/routeur ne répond sur le LAN AD.
+- [ ] Joindre PC-01 (**Windows 10 Pro**) au domaine.
 - [ ] Ouvrir une session avec un compte AD.
 - [ ] Vérifier le compte et le domaine effectivement utilisés.
 - [ ] Vérifier les configurations IP/DNS reçues.
