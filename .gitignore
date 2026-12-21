@@ -1,0 +1,61 @@
+# --- Images de VM et ISO (trop lourdes, jamais dans git) ---
+iso/
+isos/
+images/
+*.iso
+*.ova
+*.ovf
+*.vmdk
+*.vdi
+*.vhd
+*.vhdx
+*.qcow2
+*.img
+*.wim
+*.esd
+*.vbox
+*.vbox-prev
+*.nvram
+*.sav
+Snapshots/
+Logs/
+
+# --- Projets et sauvegardes GNS3 ---
+*.gns3project
+*.gns3appliance
+project-files/
+*.zip
+*.7z
+
+# --- Secrets et identifiants ---
+.env
+.env.*
+!.env.example
+secrets/
+*.key
+*.pem
+*.pfx
+*.pvk
+*.kdbx
+*password*
+*credentials*
+
+# --- Sauvegardes AD / bases (peuvent contenir des hashes de mots de passe) ---
+backup/
+backups/
+*.bak
+*.dit
+*.bkf
+WindowsImageBackup/
+
+# --- Preuves brutes sensibles : à relire avant tout ajout ---
+evidence/raw/
+*.pcap
+*.pcapng
+
+# --- Divers ---
+Thumbs.db
+desktop.ini
+System Volume Information/
+*.tmp
+*.log
