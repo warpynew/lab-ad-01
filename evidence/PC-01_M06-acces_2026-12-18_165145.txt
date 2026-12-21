@@ -1,0 +1,100 @@
+﻿M06 - Test d'acces - 18/12/2026 16:51:45 - machine : PC-01 - mode : MODIFICATION TEMPORAIRE puis nettoyage
+
+=== Controles prealables ===
+Session : novatech\administrator (Domain Admins)
+zz.test.rh -> GG_RH dans OU=RH,DC=ad,DC=novatech,DC=test (membres actuels de GG_RH : 2)
+zz.test.compta -> GG_Comptabilite dans OU=Comptabilite,DC=ad,DC=novatech,DC=test (membres actuels de GG_Comptabilite : 3)
+zz.test.direction -> GG_Direction dans OU=Direction,DC=ad,DC=novatech,DC=test (membres actuels de GG_Direction : 2)
+zz.test.commercial -> GG_Commercial dans OU=Commercial,DC=ad,DC=novatech,DC=test (membres actuels de GG_Commercial : 4)
+zz.test.info -> GG_Informatique dans OU=Informatique,DC=ad,DC=novatech,DC=test (membres actuels de GG_Informatique : 4)
+Connexions existantes de cette session vers FS-01 : aucune
+Apres fermeture : aucune
+Port 445 de FS-01 : True
+OK : les 6 partages sont atteignables avec la session administrateur.
+
+=== Matrice attendue (cahier des charges) ===
+Compte               RH           Compta       Direction    Commercial   Informatique Commun       
+zz.test.rh           RW           -            -            -            -            RW           
+zz.test.compta       -            RW           -            -            -            RW           
+zz.test.direction    R            R            RW           R            -            RW           
+zz.test.commercial   -            -            -            RW           -            RW           
+zz.test.info         -            -            -            -            RW           RW           
+
+=== 1. Creation des 5 comptes jetables ===
+Cree : zz.test.rh ; ajoute a GG_RH (mot de passe aleatoire, non affiche).
+Cree : zz.test.compta ; ajoute a GG_Comptabilite (mot de passe aleatoire, non affiche).
+Cree : zz.test.direction ; ajoute a GG_Direction (mot de passe aleatoire, non affiche).
+Cree : zz.test.commercial ; ajoute a GG_Commercial (mot de passe aleatoire, non affiche).
+Cree : zz.test.info ; ajoute a GG_Informatique (mot de passe aleatoire, non affiche).
+
+=== 2. Tests : 5 comptes x 6 partages (lecture, ecriture, suppression) ===
+
+-- Compte zz.test.rh (GG_RH) --
+Partages visibles par zz.test.rh dans la liste de FS-01 : RH, Compta, Direction, Commercial, Informatique, Commun (sur 6 ; observation, sans verdict)
+CONFORME : RH            attendu RW observe RW   (lecture=OK ecriture=OK suppression=OK)
+CONFORME : Compta        attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Direction     attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Commercial    attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Informatique  attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Commun        attendu RW observe RW   (lecture=OK ecriture=OK suppression=OK)
+
+-- Compte zz.test.compta (GG_Comptabilite) --
+Partages visibles par zz.test.compta dans la liste de FS-01 : RH, Compta, Direction, Commercial, Informatique, Commun (sur 6 ; observation, sans verdict)
+CONFORME : RH            attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Compta        attendu RW observe RW   (lecture=OK ecriture=OK suppression=OK)
+CONFORME : Direction     attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Commercial    attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Informatique  attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Commun        attendu RW observe RW   (lecture=OK ecriture=OK suppression=OK)
+
+-- Compte zz.test.direction (GG_Direction) --
+Partages visibles par zz.test.direction dans la liste de FS-01 : RH, Compta, Direction, Commercial, Informatique, Commun (sur 6 ; observation, sans verdict)
+CONFORME : RH            attendu R  observe R    (lecture=OK ecriture=refusee suppression=sans objet)
+CONFORME : Compta        attendu R  observe R    (lecture=OK ecriture=refusee suppression=sans objet)
+CONFORME : Direction     attendu RW observe RW   (lecture=OK ecriture=OK suppression=OK)
+CONFORME : Commercial    attendu R  observe R    (lecture=OK ecriture=refusee suppression=sans objet)
+CONFORME : Informatique  attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Commun        attendu RW observe RW   (lecture=OK ecriture=OK suppression=OK)
+
+-- Compte zz.test.commercial (GG_Commercial) --
+Partages visibles par zz.test.commercial dans la liste de FS-01 : RH, Compta, Direction, Commercial, Informatique, Commun (sur 6 ; observation, sans verdict)
+CONFORME : RH            attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Compta        attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Direction     attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Commercial    attendu RW observe RW   (lecture=OK ecriture=OK suppression=OK)
+CONFORME : Informatique  attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Commun        attendu RW observe RW   (lecture=OK ecriture=OK suppression=OK)
+
+-- Compte zz.test.info (GG_Informatique) --
+Partages visibles par zz.test.info dans la liste de FS-01 : RH, Compta, Direction, Commercial, Informatique, Commun (sur 6 ; observation, sans verdict)
+CONFORME : RH            attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Compta        attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Direction     attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Commercial    attendu -  observe -    (lecture=refusee ecriture=refusee suppression=sans objet)
+CONFORME : Informatique  attendu RW observe RW   (lecture=OK ecriture=OK suppression=OK)
+CONFORME : Commun        attendu RW observe RW   (lecture=OK ecriture=OK suppression=OK)
+
+=== 3. Matrice observee (attendu / observe, ! = ecart) ===
+Compte               RH           Compta       Direction    Commercial   Informatique Commun       
+zz.test.rh           RW           -            -            -            -            RW           
+zz.test.compta       -            RW           -            -            -            RW           
+zz.test.direction    R            R            RW           R            -            RW           
+zz.test.commercial   -            -            -            RW           -            RW           
+zz.test.info         -            -            -            -            RW           RW           
+
+Resume : CONFORME 30 ; ECART 0 (sur 30 combinaisons)
+
+=== Nettoyage (meme apres erreur) ===
+Compte supprime : zz.test.rh
+Compte supprime : zz.test.compta
+Compte supprime : zz.test.direction
+Compte supprime : zz.test.commercial
+Compte supprime : zz.test.info
+GG_RH : 2 membre(s), identique a l'avant : True
+GG_Comptabilite : 3 membre(s), identique a l'avant : True
+GG_Direction : 2 membre(s), identique a l'avant : True
+GG_Commercial : 4 membre(s), identique a l'avant : True
+GG_Informatique : 4 membre(s), identique a l'avant : True
+Comptes zz.test.* restants : 0 
+
+Rappel : ce test prouve la regle (un compte par service), pas l'acces de chacun des 15 vrais comptes.

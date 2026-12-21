@@ -1,0 +1,190 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261216194501
+Username: NOVATECH\Administrator
+RunAs User: NOVATECH\Administrator
+Configuration Name: 
+Machine: DC-01 (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass .\Test-M03-Verification.ps1
+Process ID: 1284
+PSVersion: 5.1.26100.7462
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7462
+BuildVersion: 10.0.26100.7462
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+LAB-AD-01 / M03 - Verification (lecture seule) - machine DC-01 - 2026-12-16 19:45:01
+
+=== OU ===
+
+Controle                                       Attendu Constate Statut  
+--------                                       ------- -------- ------  
+OU Direction presente                          oui     oui      CONFORME
+OU Direction protegee contre la suppression    True    True     CONFORME
+OU RH presente                                 oui     oui      CONFORME
+OU RH protegee contre la suppression           True    True     CONFORME
+OU Comptabilite presente                       oui     oui      CONFORME
+OU Comptabilite protegee contre la suppression True    True     CONFORME
+OU Commercial presente                         oui     oui      CONFORME
+OU Commercial protegee contre la suppression   True    True     CONFORME
+OU Informatique presente                       oui     oui      CONFORME
+OU Informatique protegee contre la suppression True    True     CONFORME
+OU Groupes presente                            oui     oui      CONFORME
+OU Groupes protegee contre la suppression      True    True     CONFORME
+
+=== Utilisateurs ===
+
+Controle                                                   Attendu                                   Constate                                  Statut  
+--------                                                   -------                                   --------                                  ------  
+cmoreau dans l'OU Direction                                OU=Direction,DC=ad,DC=novatech,DC=test    OU=Direction,DC=ad,DC=novatech,DC=test    CONFORME
+cmoreau active                                             True                                      True                                      CONFORME
+cmoreau UPN                                                cmoreau@ad.novatech.test                  cmoreau@ad.novatech.test                  CONFORME
+cmoreau doit changer son mot de passe a la 1re connexion   pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+cmoreau membre de GG_Direction                             oui                                       oui                                       CONFORME
+jfabre dans l'OU Direction                                 OU=Direction,DC=ad,DC=novatech,DC=test    OU=Direction,DC=ad,DC=novatech,DC=test    CONFORME
+jfabre active                                              True                                      True                                      CONFORME
+jfabre UPN                                                 jfabre@ad.novatech.test                   jfabre@ad.novatech.test                   CONFORME
+jfabre doit changer son mot de passe a la 1re connexion    pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+jfabre membre de GG_Direction                              oui                                       oui                                       CONFORME
+slambert dans l'OU RH                                      OU=RH,DC=ad,DC=novatech,DC=test           OU=RH,DC=ad,DC=novatech,DC=test           CONFORME
+slambert active                                            True                                      True                                      CONFORME
+slambert UPN                                               slambert@ad.novatech.test                 slambert@ad.novatech.test                 CONFORME
+slambert doit changer son mot de passe a la 1re connexion  pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+slambert membre de GG_RH                                   oui                                       oui                                       CONFORME
+kbenali dans l'OU RH                                       OU=RH,DC=ad,DC=novatech,DC=test           OU=RH,DC=ad,DC=novatech,DC=test           CONFORME
+kbenali active                                             True                                      True                                      CONFORME
+kbenali UPN                                                kbenali@ad.novatech.test                  kbenali@ad.novatech.test                  CONFORME
+kbenali doit changer son mot de passe a la 1re connexion   pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+kbenali membre de GG_RH                                    oui                                       oui                                       CONFORME
+ngirard dans l'OU Comptabilite                             OU=Comptabilite,DC=ad,DC=novatech,DC=test OU=Comptabilite,DC=ad,DC=novatech,DC=test CONFORME
+ngirard active                                             True                                      True                                      CONFORME
+ngirard UPN                                                ngirard@ad.novatech.test                  ngirard@ad.novatech.test                  CONFORME
+ngirard doit changer son mot de passe a la 1re connexion   pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+ngirard membre de GG_Comptabilite                          oui                                       oui                                       CONFORME
+troux dans l'OU Comptabilite                               OU=Comptabilite,DC=ad,DC=novatech,DC=test OU=Comptabilite,DC=ad,DC=novatech,DC=test CONFORME
+troux active                                               True                                      True                                      CONFORME
+troux UPN                                                  troux@ad.novatech.test                    troux@ad.novatech.test                    CONFORME
+troux doit changer son mot de passe a la 1re connexion     pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+troux membre de GG_Comptabilite                            oui                                       oui                                       CONFORME
+lpetit dans l'OU Comptabilite                              OU=Comptabilite,DC=ad,DC=novatech,DC=test OU=Comptabilite,DC=ad,DC=novatech,DC=test CONFORME
+lpetit active                                              True                                      True                                      CONFORME
+lpetit UPN                                                 lpetit@ad.novatech.test                   lpetit@ad.novatech.test                   CONFORME
+lpetit doit changer son mot de passe a la 1re connexion    pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+lpetit membre de GG_Comptabilite                           oui                                       oui                                       CONFORME
+amercier dans l'OU Commercial                              OU=Commercial,DC=ad,DC=novatech,DC=test   OU=Commercial,DC=ad,DC=novatech,DC=test   CONFORME
+amercier active                                            True                                      True                                      CONFORME
+amercier UPN                                               amercier@ad.novatech.test                 amercier@ad.novatech.test                 CONFORME
+amercier doit changer son mot de passe a la 1re connexion  pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+amercier membre de GG_Commercial                           oui                                       oui                                       CONFORME
+cdubois dans l'OU Commercial                               OU=Commercial,DC=ad,DC=novatech,DC=test   OU=Commercial,DC=ad,DC=novatech,DC=test   CONFORME
+cdubois active                                             True                                      True                                      CONFORME
+cdubois UPN                                                cdubois@ad.novatech.test                  cdubois@ad.novatech.test                  CONFORME
+cdubois doit changer son mot de passe a la 1re connexion   pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+cdubois membre de GG_Commercial                            oui                                       oui                                       CONFORME
+hmartin dans l'OU Commercial                               OU=Commercial,DC=ad,DC=novatech,DC=test   OU=Commercial,DC=ad,DC=novatech,DC=test   CONFORME
+hmartin active                                             True                                      True                                      CONFORME
+hmartin UPN                                                hmartin@ad.novatech.test                  hmartin@ad.novatech.test                  CONFORME
+hmartin doit changer son mot de passe a la 1re connexion   pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+hmartin membre de GG_Commercial                            oui                                       oui                                       CONFORME
+ilefevre dans l'OU Commercial                              OU=Commercial,DC=ad,DC=novatech,DC=test   OU=Commercial,DC=ad,DC=novatech,DC=test   CONFORME
+ilefevre active                                            True                                      True                                      CONFORME
+ilefevre UPN                                               ilefevre@ad.novatech.test                 ilefevre@ad.novatech.test                 CONFORME
+ilefevre doit changer son mot de passe a la 1re connexion  pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+ilefevre membre de GG_Commercial                           oui                                       oui                                       CONFORME
+mfontaine dans l'OU Informatique                           OU=Informatique,DC=ad,DC=novatech,DC=test OU=Informatique,DC=ad,DC=novatech,DC=test CONFORME
+mfontaine active                                           True                                      True                                      CONFORME
+mfontaine UPN                                              mfontaine@ad.novatech.test                mfontaine@ad.novatech.test                CONFORME
+mfontaine doit changer son mot de passe a la 1re connexion pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+mfontaine membre de GG_Informatique                        oui                                       oui                                       CONFORME
+yhaddad dans l'OU Informatique                             OU=Informatique,DC=ad,DC=novatech,DC=test OU=Informatique,DC=ad,DC=novatech,DC=test CONFORME
+yhaddad active                                             True                                      True                                      CONFORME
+yhaddad UPN                                                yhaddad@ad.novatech.test                  yhaddad@ad.novatech.test                  CONFORME
+yhaddad doit changer son mot de passe a la 1re connexion   pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+yhaddad membre de GG_Informatique                          oui                                       oui                                       CONFORME
+pvidal dans l'OU Informatique                              OU=Informatique,DC=ad,DC=novatech,DC=test OU=Informatique,DC=ad,DC=novatech,DC=test CONFORME
+pvidal active                                              True                                      True                                      CONFORME
+pvidal UPN                                                 pvidal@ad.novatech.test                   pvidal@ad.novatech.test                   CONFORME
+pvidal doit changer son mot de passe a la 1re connexion    pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+pvidal membre de GG_Informatique                           oui                                       oui                                       CONFORME
+egarnier dans l'OU Informatique                            OU=Informatique,DC=ad,DC=novatech,DC=test OU=Informatique,DC=ad,DC=novatech,DC=test CONFORME
+egarnier active                                            True                                      True                                      CONFORME
+egarnier UPN                                               egarnier@ad.novatech.test                 egarnier@ad.novatech.test                 CONFORME
+egarnier doit changer son mot de passe a la 1re connexion  pwdLastSet = 0                            pwdLastSet = 0                            CONFORME
+egarnier membre de GG_Informatique                         oui                                       oui                                       CONFORME
+Nombre de comptes dans l'OU Direction                      2                                         2                                         CONFORME
+Nombre de comptes dans l'OU RH                             2                                         2                                         CONFORME
+Nombre de comptes dans l'OU Comptabilite                   3                                         3                                         CONFORME
+Nombre de comptes dans l'OU Commercial                     4                                         4                                         CONFORME
+Nombre de comptes dans l'OU Informatique                   4                                         4                                         CONFORME
+
+=== Groupes ===
+
+Controle                             Attendu                                                              Constate                                                             Statut  
+--------                             -------                                                              --------                                                             ------  
+GG_Direction etendue                 Global                                                               Global                                                               CONFORME
+GG_Direction categorie               Security                                                             Security                                                             CONFORME
+GG_Direction dans l'OU Groupes       OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+GG_Direction membres                 cmoreau, jfabre                                                      cmoreau, jfabre                                                      CONFORME
+GG_RH etendue                        Global                                                               Global                                                               CONFORME
+GG_RH categorie                      Security                                                             Security                                                             CONFORME
+GG_RH dans l'OU Groupes              OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+GG_RH membres                        kbenali, slambert                                                    kbenali, slambert                                                    CONFORME
+GG_Comptabilite etendue              Global                                                               Global                                                               CONFORME
+GG_Comptabilite categorie            Security                                                             Security                                                             CONFORME
+GG_Comptabilite dans l'OU Groupes    OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+GG_Comptabilite membres              lpetit, ngirard, troux                                               lpetit, ngirard, troux                                               CONFORME
+GG_Commercial etendue                Global                                                               Global                                                               CONFORME
+GG_Commercial categorie              Security                                                             Security                                                             CONFORME
+GG_Commercial dans l'OU Groupes      OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+GG_Commercial membres                amercier, cdubois, hmartin, ilefevre                                 amercier, cdubois, hmartin, ilefevre                                 CONFORME
+GG_Informatique etendue              Global                                                               Global                                                               CONFORME
+GG_Informatique categorie            Security                                                             Security                                                             CONFORME
+GG_Informatique dans l'OU Groupes    OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+GG_Informatique membres              egarnier, mfontaine, pvidal, yhaddad                                 egarnier, mfontaine, pvidal, yhaddad                                 CONFORME
+DL_RH_RW etendue                     DomainLocal                                                          DomainLocal                                                          CONFORME
+DL_RH_RW categorie                   Security                                                             Security                                                             CONFORME
+DL_RH_RW dans l'OU Groupes           OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+DL_RH_RW membres                     GG_RH                                                                GG_RH                                                                CONFORME
+DL_RH_R etendue                      DomainLocal                                                          DomainLocal                                                          CONFORME
+DL_RH_R categorie                    Security                                                             Security                                                             CONFORME
+DL_RH_R dans l'OU Groupes            OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+DL_RH_R membres                      GG_Direction                                                         GG_Direction                                                         CONFORME
+DL_Compta_RW etendue                 DomainLocal                                                          DomainLocal                                                          CONFORME
+DL_Compta_RW categorie               Security                                                             Security                                                             CONFORME
+DL_Compta_RW dans l'OU Groupes       OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+DL_Compta_RW membres                 GG_Comptabilite                                                      GG_Comptabilite                                                      CONFORME
+DL_Compta_R etendue                  DomainLocal                                                          DomainLocal                                                          CONFORME
+DL_Compta_R categorie                Security                                                             Security                                                             CONFORME
+DL_Compta_R dans l'OU Groupes        OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+DL_Compta_R membres                  GG_Direction                                                         GG_Direction                                                         CONFORME
+DL_Direction_RW etendue              DomainLocal                                                          DomainLocal                                                          CONFORME
+DL_Direction_RW categorie            Security                                                             Security                                                             CONFORME
+DL_Direction_RW dans l'OU Groupes    OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+DL_Direction_RW membres              GG_Direction                                                         GG_Direction                                                         CONFORME
+DL_Commercial_RW etendue             DomainLocal                                                          DomainLocal                                                          CONFORME
+DL_Commercial_RW categorie           Security                                                             Security                                                             CONFORME
+DL_Commercial_RW dans l'OU Groupes   OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+DL_Commercial_RW membres             GG_Commercial                                                        GG_Commercial                                                        CONFORME
+DL_Commercial_R etendue              DomainLocal                                                          DomainLocal                                                          CONFORME
+DL_Commercial_R categorie            Security                                                             Security                                                             CONFORME
+DL_Commercial_R dans l'OU Groupes    OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+DL_Commercial_R membres              GG_Direction                                                         GG_Direction                                                         CONFORME
+DL_Informatique_RW etendue           DomainLocal                                                          DomainLocal                                                          CONFORME
+DL_Informatique_RW categorie         Security                                                             Security                                                             CONFORME
+DL_Informatique_RW dans l'OU Groupes OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+DL_Informatique_RW membres           GG_Informatique                                                      GG_Informatique                                                      CONFORME
+DL_Commun_RW etendue                 DomainLocal                                                          DomainLocal                                                          CONFORME
+DL_Commun_RW categorie               Security                                                             Security                                                             CONFORME
+DL_Commun_RW dans l'OU Groupes       OU=Groupes,DC=ad,DC=novatech,DC=test                                 OU=Groupes,DC=ad,DC=novatech,DC=test                                 CONFORME
+DL_Commun_RW membres                 GG_Commercial, GG_Comptabilite, GG_Direction, GG_Informatique, GG_RH GG_Commercial, GG_Comptabilite, GG_Direction, GG_Informatique, GG_RH CONFORME
+Nombre de groupes dans l'OU Groupes  14                                                                   14                                                                   CONFORME
+
+BILAN : 149 CONFORME, 0 ECART (sur 149 controles)
+Exports ecrits dans : \\VBoxSvr\evidence (export-OU, export-utilisateurs, export-groupes)
+**********************
+Windows PowerShell transcript end
+End time: 20261216194502
+**********************

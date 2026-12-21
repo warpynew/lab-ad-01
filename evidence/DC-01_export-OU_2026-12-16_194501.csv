@@ -1,0 +1,8 @@
+﻿"Name","DistinguishedName","ProtectedFromAccidentalDeletion"
+"Commercial","OU=Commercial,DC=ad,DC=novatech,DC=test","True"
+"Comptabilite","OU=Comptabilite,DC=ad,DC=novatech,DC=test","True"
+"Direction","OU=Direction,DC=ad,DC=novatech,DC=test","True"
+"Domain Controllers","OU=Domain Controllers,DC=ad,DC=novatech,DC=test","False"
+"Groupes","OU=Groupes,DC=ad,DC=novatech,DC=test","True"
+"Informatique","OU=Informatique,DC=ad,DC=novatech,DC=test","True"
+"RH","OU=RH,DC=ad,DC=novatech,DC=test","True"

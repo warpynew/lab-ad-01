@@ -1,0 +1,27 @@
+﻿M04 - DHCP sur DC-01 - 16/12/2026 23:59:26 - machine : DC-01
+
+=== ContrÃ´les prÃ©alables ===
+OK : machine DC-01, adresse 10.20.0.10 prÃ©sente.
+
+=== 1. RÃ´le DHCP ===
+Installation : Success=True ; redÃ©marrage requis : No
+
+=== 2. Ã‰tendue ===
+Ã‰tendue crÃ©Ã©e : 10.20.0.100 - 10.20.0.199, masque 255.255.255.0, bail 8 jours.
+
+=== 3. Options ===
+Options posÃ©es : routeur 10.20.0.1, DNS 10.20.0.10, suffixe ad.novatech.test.
+
+=== 4. Autorisation dans AD ===
+Serveur autorisÃ©.
+
+=== VÃ©rification (lecture) ===
+Service DHCPServer : Running
+AutorisÃ© dans AD   : True
+Ã‰tendue            : LAN-NovaTech 10.20.0.100 -> 10.20.0.199 Ã©tat Active
+Option 51  Lease                691200
+Option 15  DNS Domain Name      ad.novatech.test
+Option 3   Router               10.20.0.1
+Option 6   DNS Servers          10.20.0.10
+
+NB : rien n'est encore testÃ© cÃ´tÃ© client. Le bail reÃ§u par PC-01 sera vÃ©rifiÃ© Ã  l'Ã©tape suivante.

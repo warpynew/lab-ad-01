@@ -1,0 +1,105 @@
+﻿M06 - Etat APRES - role FS - machine FS-01 - 18/12/2026 16:59:01
+Lecture seule : rien n'est modifie. Aucun mot de passe lu ni ecrit.
+
+=== 1. Identite : nom, domaine ou groupe de travail, fuseau ===
+Nom : FS-01 ; PartOfDomain : True ; Domaine/Groupe : ad.novatech.test ; Role : 3
+Systeme : Microsoft Windows Server 2025 Standard Evaluation ; build 26100 ; installation : Server Core
+Fuseau : Romance Standard Time ; heure : 18/12/2026 16:59:01
+
+=== 2. Reseau et DNS ===
+
+Interface IPv4       Passerelle DNS       
+--------- ----       ---------- ---       
+Ethernet  10.20.0.20 10.20.0.1  10.20.0.10
+
+InterfaceAlias                  Dhcp
+--------------                  ----
+Ethernet                    Disabled
+Loopback Pseudo-Interface 1 Disabled
+Ping DC-01 (10.20.0.10) : True
+Ping passerelle 10.20.0.1 : True
+Resolution A de DC-01.ad.novatech.test : 10.20.0.10
+Resolution SRV _ldap._tcp.dc._msdcs : dc-01.ad.novatech.test
+Port 53 de 10.20.0.10 : True
+Port 88 de 10.20.0.10 : True
+Port 389 de 10.20.0.10 : True
+Port 445 de 10.20.0.10 : True
+
+=== 3. Heure et ecart avec DC-01 ===
+Leap Indicator: 0(no warning) ; Stratum: 2 (secondary reference - syncd by (S)NTP) ; Precision: -23 (119.209ns per tick) ; Root Delay: 0.0010917s ; Root Dispersion: 25.3650362s ; ReferenceId: 0x0A14000A (source IP: 10.20.0.10) ; Last Successful Sync Time: 18/12/2026 16:57:00 ; Source: DC-01.ad.novatech.test ; Poll Interval: 9 (512s) ; 
+Tracking 10.20.0.10 [10.20.0.10:123].
+Collecting 2 samples.
+The current time is 18/12/2026 16:59:19.
+16:59:19, -06.6191440s
+16:59:22, -08.6240844s
+
+=== 4. Disques et volumes (ou mettre les donnees des partages ?) ===
+
+
+Number            : 0
+FriendlyName      : VBOX HARDDISK
+Taille_Go         : 60
+PartitionStyle    : GPT
+OperationalStatus : Online
+
+
+DriveLetter     : D
+FileSystemLabel : VBox_GAs_7.2.20
+FileSystem      : CDFS
+Taille_Go       : 0
+Libre_Go        : 0
+
+DriveLetter     : C
+FileSystemLabel : 
+FileSystem      : NTFS
+Taille_Go       : 59
+Libre_Go        : 47
+
+=== 5. Role Serveur de fichiers et partages existants ===
+
+Name                DisplayName                       InstallState
+----                -----------                       ------------
+FS-FileServer       File Server                          Installed
+FS-DFS-Namespace    DFS Namespaces                       Available
+FS-DFS-Replication  DFS Replication                      Available
+FS-Resource-Manager File Server Resource Manager         Available
+Storage-Services    Storage Services                     Installed
+FS-SMB1             SMB 1.0/CIFS File Sharing Support    Available
+
+Name         Path                     Description              
+----         ----                     -----------              
+ADMIN$       C:\WINDOWS               Remote Admin             
+C$           C:\                      Default share            
+Commercial   C:\Partages\Commercial   M06 - espace Commercial  
+Commun       C:\Partages\Commun       M06 - espace Commun      
+Compta       C:\Partages\Compta       M06 - espace Compta      
+Direction    C:\Partages\Direction    M06 - espace Direction   
+Informatique C:\Partages\Informatique M06 - espace Informatique
+IPC$                                  Remote IPC               
+RH           C:\Partages\RH           M06 - espace RH
+SMB1 active : False
+
+=== 6. Pare-feu (partage de fichiers, ping) ===
+
+Name    Enabled
+----    -------
+Domain     True
+Private    True
+Public     True
+
+Enabled Count
+------- -----
+False      16
+True        1
+
+DisplayName                                                                Profile
+-----------                                                                -------
+Core Networking - Destination Unreachable Fragmentation Needed (ICMPv4-In)     Any
+File and Printer Sharing (SMB-In)                                              Any
+Lab - ICMPv4 Echo In                                                           Any
+File Server Remote Management (SMB-In)                                         Any
+File and Printer Sharing (Restrictive) (Echo Request - ICMPv6-In)           Domain
+File and Printer Sharing (Restrictive) (SMB-In)                             Domain
+File and Printer Sharing (Restrictive) (Echo Request - ICMPv4-In)           Domain
+
+Releve apres M06 : a comparer avec l'autre passage. Il lit la configuration ; il ne prouve rien sur l'acces reel (voir Test-M06-Acces.ps1).

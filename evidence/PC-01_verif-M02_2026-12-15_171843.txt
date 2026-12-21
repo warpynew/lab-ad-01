@@ -1,0 +1,57 @@
+﻿LAB-AD-01 / M02 - Verification (PC) - machine PC-01 - 2026-12-15 17:18:46
+Script en lecture seule. NON TESTE ne veut pas dire reussi.
+
+== Identite ==
+
+Test                  Attendu   Obtenu        Statut  
+----                  -------   ------        ------  
+Nom de la machine     PC-01     PC-01         CONFORME
+Adresse(s) IPv4       -         10.20.0.50/24 INFO    
+Passerelle par defaut 10.20.0.1 10.20.0.1     CONFORME
+
+
+
+== Reseau du client ==
+
+Test                                    Attendu    Obtenu     Statut  
+----                                    -------    ------     ------  
+DNS : uniquement DC-01 (1.1.1.1 retire) 10.20.0.10 10.20.0.10 CONFORME
+Carte(s) active(s)                      -          Ethernet   INFO    
+Ping passerelle FW-01                   reponse    reponse    CONFORME
+Ping DC-01                              reponse    reponse    CONFORME
+Ping Internet (8.8.8.8)                 reponse    reponse    CONFORME
+Port TCP 53 de DC-01                    ouvert     ouvert     CONFORME
+Port TCP 88 de DC-01                    ouvert     ouvert     CONFORME
+Port TCP 389 de DC-01                   ouvert     ouvert     CONFORME
+Port TCP 445 de DC-01                   ouvert     ouvert     CONFORME
+
+
+
+== DNS (via DC-01) ==
+
+Test                                        Attendu                Obtenu                 Statut  
+----                                        -------                ------                 ------  
+Resolution A de dc-01.ad.novatech.test      10.20.0.10             10.20.0.10             CONFORME
+SRV _ldap._tcp.dc._msdcs.ad.novatech.test   dc-01.ad.novatech.test dc-01.ad.novatech.test CONFORME
+SRV _kerberos._tcp.ad.novatech.test         dc-01.ad.novatech.test dc-01.ad.novatech.test CONFORME
+SRV _ldap._tcp.ad.novatech.test             dc-01.ad.novatech.test dc-01.ad.novatech.test CONFORME
+SRV _gc._tcp.ad.novatech.test               dc-01.ad.novatech.test dc-01.ad.novatech.test CONFORME
+Resolution d'un nom externe (microsoft.com) au moins 1 adresse     1 adresse(s)           CONFORME
+
+
+
+== Domaine et outils ==
+
+Test                                                 Attendu Obtenu                                                                             Statut
+----                                                 ------- ------                                                                             ------
+Appartenance au domaine (jonction non prevue en M02) -       non joint (groupe de travail : WORKGROUP)                                          INFO  
+RSAT : module ActiveDirectory                        -       absent (RSAT pas encore installes : requis pour les outils graphiques, regle n.10) INFO  
+Console dsa.msc                                      -       absente                                                                            INFO  
+Console dnsmgmt.msc                                  -       absente                                                                            INFO  
+Console gpmc.msc                                     -       absente                                                                            INFO  
+
+
+
+Bilan : CONFORME = 16 | INFO = 7
+
+

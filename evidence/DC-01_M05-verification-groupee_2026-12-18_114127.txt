@@ -1,0 +1,32 @@
+﻿M05 - Controle groupe de fin de phase - 18/12/2026 11:41:27 - machine : DC-01 - role DC - LECTURE SEULE
+
+=== 1. Inventaire des GPO ===
+GPO : Default Domain Controllers Policy ; etat AllSettingsEnabled ; version ordinateur 1 / utilisateur 0 ; creee 15/12/2026 16:25 ; modifiee 15/12/2026 16:25
+GPO : Default Domain Policy ; etat AllSettingsEnabled ; version ordinateur 1 / utilisateur 0 ; creee 15/12/2026 16:25 ; modifiee 15/12/2026 16:25
+GPO : GPO-C-AdminsLocaux-PC-01 ; etat UserSettingsDisabled ; version ordinateur 1 / utilisateur 0 ; creee 18/12/2026 10:59 ; modifiee 18/12/2026 10:59
+GPO : GPO-U-Verrouillage-Session ; etat ComputerSettingsDisabled ; version ordinateur 0 / utilisateur 4 ; creee 17/12/2026 19:18 ; modifiee 17/12/2026 19:18
+
+--- Liens ---
+DC=ad,DC=novatech,DC=test : liees = Default Domain Policy[actif True] ; GPO-C-AdminsLocaux-PC-01[actif True]
+OU=Direction,DC=ad,DC=novatech,DC=test : liees = GPO-U-Verrouillage-Session[actif True]
+OU=RH,DC=ad,DC=novatech,DC=test : liees = GPO-U-Verrouillage-Session[actif True]
+OU=Comptabilite,DC=ad,DC=novatech,DC=test : liees = GPO-U-Verrouillage-Session[actif True]
+OU=Commercial,DC=ad,DC=novatech,DC=test : liees = GPO-U-Verrouillage-Session[actif True]
+OU=Informatique,DC=ad,DC=novatech,DC=test : liees = GPO-U-Verrouillage-Session[actif True]
+
+=== 2. PSO (Test-M05-Verif-PSO.ps1) ===
+Sortie : DC-01_M05-verif-pso_2026-12-18_114127.txt
+=== Bilan : 17 CONFORME, 0 ECART, 3 INFO ===
+
+=== 3. GPO admins locaux, cote DC (Test-M05-Verif-AdminsLocaux.ps1 -Role DC) ===
+[ECART] Erreur d'execution : Cannot validate argument on parameter 'Role'. The argument "-Role" does not belong to the set "DC,PC" specified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.
+[ECART] Aucune sortie trouvee (DC-01_M05-verif-adminslocaux_*.txt) : controle non realise.
+
+=== 4. Rapports HTML des GPO creees ===
+Rapport ecrit : DC-01_M05-gporeport-GPO-U-Verrouillage-Session_2026-12-18_114127.html (152 Ko)
+Rapport ecrit : DC-01_M05-gporeport-GPO-C-AdminsLocaux-PC-01_2026-12-18_114127.html (139 Ko)
+
+=== 5. Releve "apres" (a comparer a celui du 17/12/2026) ===
+Sortie : DC-01_M05-etat-apres_2026-12-18_114131.txt
+
+NB : ce script enchaine des controles de CONFIGURATION et de RECEPTION. Les effets sont prouves a part : verrouillage reel (declare 17/12), retrait d'un intrus (test du 18/12), PSO (test du 18/12).

@@ -1,0 +1,381 @@
+﻿LAB-AD-01 / M02 - Verification (DC) - machine DC-01 - 2026-12-15 17:20:57
+Script en lecture seule. NON TESTE ne veut pas dire reussi.
+
+== Identite ==
+
+Test                  Attendu   Obtenu        Statut  
+----                  -------   ------        ------  
+Nom de la machine     DC-01     DC-01         CONFORME
+Adresse(s) IPv4       -         10.20.0.10/24 INFO    
+Passerelle par defaut 10.20.0.1 10.20.0.1     CONFORME
+
+
+
+== Roles et services ==
+
+Test                         Attendu   Obtenu    Statut  
+----                         -------   ------    ------  
+Role AD-Domain-Services      Installed Installed CONFORME
+Role DNS                     Installed Installed CONFORME
+Role DHCP (pas prevu en M02) -         Available INFO    
+Service NTDS                 Running   Running   CONFORME
+Service DNS                  Running   Running   CONFORME
+Service Netlogon             Running   Running   CONFORME
+Service Kdc                  Running   Running   CONFORME
+
+
+
+== Domaine et foret ==
+
+Test                            Attendu                             Obtenu                  Statut  
+----                            -------                             ------                  ------  
+Machine membre d'un domaine     True                                True                    CONFORME
+Role de la machine (DomainRole) 5 (controleur de domaine principal) 5                       CONFORME
+Nom DNS du domaine              ad.novatech.test                    ad.novatech.test        CONFORME
+Nom NetBIOS                     NOVATECH                            NOVATECH                CONFORME
+Niveau fonctionnel du domaine   -                                   Windows2025Domain       INFO    
+Nom de la foret                 ad.novatech.test                    ad.novatech.test        CONFORME
+Niveau fonctionnel de la foret  -                                   Windows2025Forest       INFO    
+Catalogue global                dc-01.ad.novatech.test              DC-01.ad.novatech.test  CONFORME
+Site AD du controleur           -                                   Default-First-Site-Name INFO    
+Detient les 5 roles FSMO        5                                   5                       CONFORME
+
+
+
+== Partages et ports ==
+
+Test                                  Attendu Obtenu  Statut  
+----                                  ------- ------  ------  
+Partage SYSVOL                        present present CONFORME
+Partage NETLOGON                      present present CONFORME
+Port TCP 53 en ecoute sur 10.20.0.10  ouvert  ouvert  CONFORME
+Port TCP 88 en ecoute sur 10.20.0.10  ouvert  ouvert  CONFORME
+Port TCP 389 en ecoute sur 10.20.0.10 ouvert  ouvert  CONFORME
+Port TCP 445 en ecoute sur 10.20.0.10 ouvert  ouvert  CONFORME
+
+
+
+== DNS ==
+
+Test                                              Attendu                           Obtenu                 Statut  
+----                                              -------                           ------                 ------  
+DNS de la carte reseau (DC-01 se pointe lui-meme) 127.0.0.1 ou 10.20.0.10           127.0.0.1              CONFORME
+Redirecteur(s) DNS configure(s)                   au moins 1 (10.20.0.1 ou 1.1.1.1) 10.20.0.1              CONFORME
+Zone DNS ad.novatech.test                         integree a AD                     integree a AD : True   CONFORME
+Resolution A de dc-01.ad.novatech.test            10.20.0.10                        10.20.0.10             CONFORME
+SRV _ldap._tcp.dc._msdcs.ad.novatech.test         dc-01.ad.novatech.test            dc-01.ad.novatech.test CONFORME
+SRV _kerberos._tcp.ad.novatech.test               dc-01.ad.novatech.test            dc-01.ad.novatech.test CONFORME
+SRV _ldap._tcp.ad.novatech.test                   dc-01.ad.novatech.test            dc-01.ad.novatech.test CONFORME
+SRV _gc._tcp.ad.novatech.test                     dc-01.ad.novatech.test            dc-01.ad.novatech.test CONFORME
+Resolution d'un nom externe (microsoft.com)       au moins 1 adresse                1 adresse(s)           CONFORME
+
+
+
+== dcdiag ==
+
+Test                                    Attendu Obtenu Statut  
+----                                    ------- ------ ------  
+Test Connectivity (DC-01)               passed  passed CONFORME
+Test Advertising (DC-01)                passed  passed CONFORME
+Test FrsEvent (DC-01)                   passed  passed CONFORME
+Test DFSREvent (DC-01)                  passed  failed ECART   
+Test SysVolCheck (DC-01)                passed  passed CONFORME
+Test KccEvent (DC-01)                   passed  passed CONFORME
+Test KnowsOfRoleHolders (DC-01)         passed  passed CONFORME
+Test MachineAccount (DC-01)             passed  passed CONFORME
+Test NCSecDesc (DC-01)                  passed  passed CONFORME
+Test NetLogons (DC-01)                  passed  passed CONFORME
+Test ObjectsReplicated (DC-01)          passed  passed CONFORME
+Test Replications (DC-01)               passed  passed CONFORME
+Test RidManager (DC-01)                 passed  passed CONFORME
+Test Services (DC-01)                   passed  passed CONFORME
+Test SystemLog (DC-01)                  passed  failed ECART   
+Test VerifyReferences (DC-01)           passed  passed CONFORME
+Test CheckSDRefDom (ForestDnsZones)     passed  passed CONFORME
+Test CheckSDRefDom (DomainDnsZones)     passed  passed CONFORME
+Test CheckSDRefDom (Schema)             passed  passed CONFORME
+Test CrossRefValidation (Schema)        passed  passed CONFORME
+Test CheckSDRefDom (Configuration)      passed  passed CONFORME
+Test CrossRefValidation (Configuration) passed  passed CONFORME
+Test CheckSDRefDom (ad)                 passed  passed CONFORME
+Test CrossRefValidation (ad)            passed  passed CONFORME
+Test LocatorCheck (ad.novatech.test)    passed  passed CONFORME
+Test Intersite (ad.novatech.test)       passed  passed CONFORME
+
+
+
+Bilan : CONFORME = 54 | INFO = 5 | ECART = 2
+
+===== dcdiag (sortie brute) =====
+
+Directory Server Diagnosis
+
+
+Performing initial setup:
+
+   Trying to find home server...
+
+   Home Server = DC-01
+
+   * Identified AD Forest. 
+   Done gathering initial info.
+
+
+Doing initial required tests
+
+   
+   Testing server: Default-First-Site-Name\DC-01
+
+      Starting test: Connectivity
+
+         ......................... DC-01 passed test Connectivity
+
+
+
+Doing primary tests
+
+   
+   Testing server: Default-First-Site-Name\DC-01
+
+      Starting test: Advertising
+
+         ......................... DC-01 passed test Advertising
+
+      Starting test: FrsEvent
+
+         ......................... DC-01 passed test FrsEvent
+
+      Starting test: DFSREvent
+
+         There are warning or error events within the last 24 hours after the
+
+         SYSVOL has been shared.  Failing SYSVOL replication problems may cause
+
+         Group Policy problems. 
+         ......................... DC-01 failed test DFSREvent
+
+      Starting test: SysVolCheck
+
+         ......................... DC-01 passed test SysVolCheck
+
+      Starting test: KccEvent
+
+         ......................... DC-01 passed test KccEvent
+
+      Starting test: KnowsOfRoleHolders
+
+         ......................... DC-01 passed test KnowsOfRoleHolders
+
+      Starting test: MachineAccount
+
+         ......................... DC-01 passed test MachineAccount
+
+      Starting test: NCSecDesc
+
+         ......................... DC-01 passed test NCSecDesc
+
+      Starting test: NetLogons
+
+         ......................... DC-01 passed test NetLogons
+
+      Starting test: ObjectsReplicated
+
+         ......................... DC-01 passed test ObjectsReplicated
+
+      Starting test: Replications
+
+         ......................... DC-01 passed test Replications
+
+      Starting test: RidManager
+
+         ......................... DC-01 passed test RidManager
+
+      Starting test: Services
+
+         ......................... DC-01 passed test Services
+
+      Starting test: SystemLog
+
+         A warning event occurred.  EventID: 0x80040022
+
+            Time Generated: 12/15/2026   16:25:37
+
+            Event String:
+
+            The driver disabled the write cache on device \Device\Harddisk0\DR0.
+
+         A warning event occurred.  EventID: 0x80040022
+
+            Time Generated: 12/15/2026   16:25:37
+
+            Event String:
+
+            The driver disabled the write cache on device \Device\Harddisk0\DR0.
+
+         A warning event occurred.  EventID: 0x80040022
+
+            Time Generated: 12/15/2026   16:25:37
+
+            Event String:
+
+            The driver disabled the write cache on device \Device\Harddisk0\DR0.
+
+         A warning event occurred.  EventID: 0x80040022
+
+            Time Generated: 12/15/2026   16:26:04
+
+            Event String:
+
+            The driver disabled the write cache on device \Device\Harddisk0\DR0.
+
+         A warning event occurred.  EventID: 0x80040022
+
+            Time Generated: 12/15/2026   16:26:04
+
+            Event String:
+
+            The driver disabled the write cache on device \Device\Harddisk0\DR0.
+
+         A warning event occurred.  EventID: 0x80040022
+
+            Time Generated: 12/15/2026   16:26:04
+
+            Event String:
+
+            The driver disabled the write cache on device \Device\Harddisk0\DR0.
+
+         A warning event occurred.  EventID: 0x000003F6
+
+            Time Generated: 12/15/2026   16:26:06
+
+            Event String:
+
+            Name resolution for the name _ldap._tcp.dc._msdcs.ad.novatech.test. timed out after none of the configured DNS servers responded. Client PID 1712.
+
+         A warning event occurred.  EventID: 0x000003F6
+
+            Time Generated: 12/15/2026   16:26:08
+
+            Event String:
+
+            Name resolution for the name wpad timed out after none of the configured DNS servers responded. Client PID 1848.
+
+         A warning event occurred.  EventID: 0x000003F6
+
+            Time Generated: 12/15/2026   16:26:11
+
+            Event String:
+
+            Name resolution for the name wpad timed out after none of the configured DNS servers responded. Client PID 1848.
+
+         A warning event occurred.  EventID: 0x000727AA
+
+            Time Generated: 12/15/2026   16:26:30
+
+            Event String:
+
+            The WinRM service failed to create the following SPNs: WSMAN/DC-01.ad.novatech.test; WSMAN/DC-01. 
+
+
+         A warning event occurred.  EventID: 0x0000000C
+
+            Time Generated: 12/15/2026   16:26:39
+
+            Event String:
+
+            Time Provider NtpClient: This machine is configured to use the domain hierarchy to determine its time source, but it is the AD PDC emulator for the domain at the root of the forest, so there is no machine above it in the domain hierarchy to use as a time source. It is recommended that you either configure a reliable time service in the root domain, or manually configure the AD PDC to synchronize with an external time source. Otherwise, this machine will function as the authoritative time source in the domain hierarchy. If an external time source is not configured or used for this computer, you may choose to disable the NtpClient.
+
+         An error event occurred.  EventID: 0xC0000007
+
+            Time Generated: 12/15/2026   16:26:49
+
+            Event String:
+
+            The Security Account Manager failed a KDC request in an unexpected way. The error is in the data field. The account name was  and lookup type 0x108.
+
+         A warning event occurred.  EventID: 0x000003F6
+
+            Time Generated: 12/15/2026   16:26:59
+
+            Event String:
+
+            Name resolution for the name www.msftconnecttest.com timed out after none of the configured DNS servers responded. Client PID 1400.
+
+         ......................... DC-01 failed test SystemLog
+
+      Starting test: VerifyReferences
+
+         ......................... DC-01 passed test VerifyReferences
+
+   
+   
+   Running partition tests on : ForestDnsZones
+
+      Starting test: CheckSDRefDom
+
+         ......................... ForestDnsZones passed test CheckSDRefDom
+
+      Starting test: CrossRefValidation
+
+         ......................... ForestDnsZones passed test
+
+         CrossRefValidation
+
+   
+   Running partition tests on : DomainDnsZones
+
+      Starting test: CheckSDRefDom
+
+         ......................... DomainDnsZones passed test CheckSDRefDom
+
+      Starting test: CrossRefValidation
+
+         ......................... DomainDnsZones passed test
+
+         CrossRefValidation
+
+   
+   Running partition tests on : Schema
+
+      Starting test: CheckSDRefDom
+
+         ......................... Schema passed test CheckSDRefDom
+
+      Starting test: CrossRefValidation
+
+         ......................... Schema passed test CrossRefValidation
+
+   
+   Running partition tests on : Configuration
+
+      Starting test: CheckSDRefDom
+
+         ......................... Configuration passed test CheckSDRefDom
+
+      Starting test: CrossRefValidation
+
+         ......................... Configuration passed test CrossRefValidation
+
+   
+   Running partition tests on : ad
+
+      Starting test: CheckSDRefDom
+
+         ......................... ad passed test CheckSDRefDom
+
+      Starting test: CrossRefValidation
+
+         ......................... ad passed test CrossRefValidation
+
+   
+   Running enterprise tests on : ad.novatech.test
+
+      Starting test: LocatorCheck
+
+         ......................... ad.novatech.test passed test LocatorCheck
+
+      Starting test: Intersite
+
+         ......................... ad.novatech.test passed test Intersite
+
+

@@ -1,0 +1,32 @@
+﻿M04 - PC-01 - 17/12/2026 14:20:12 - machine : PC-01 - mode : avec jointure
+
+=== ContrÃ´les prÃ©alables ===
+OK : machine PC-01, hors domaine (groupe de travail : WORKGROUP).
+Carte du lab : Ethernet (index 5), adresse actuelle 10.20.0.100.
+
+=== 1. Passage en DHCP ===
+DÃ©jÃ  en DHCP.
+
+=== 2. Bail reÃ§u (lecture) ===
+DHCP activÃ©        : True
+Serveur DHCP       : 10.20.0.10
+Adresse            : 10.20.0.100
+Passerelle         : 10.20.0.1
+DNS                : 10.20.0.10
+Suffixe DNS        : ad.novatech.test
+Bail obtenu        : 12/17/2026 14:20:13  expire : 12/25/2026 14:20:13
+Bail conforme (serveur 10.20.0.10, adresse 100-199) : True
+
+=== 3. Ã‰cart d'heure avec DC-01 ===
+Ã‰cart PC-01 / DC-01 : -35,517 s (limite de ce script : 120 s ; Kerberos tolÃ¨re 300 s)
+
+=== 4. RÃ©solution du domaine ===
+SRV _ldap._tcp.dc._msdcs : dc-01.ad.novatech.test
+ad.novatech.test : 10.20.0.10
+
+=== 5. Jointure ===
+Compte utilisÃ© pour la jointure : NOVATECH\Administrator
+Jointure Ã  ad.novatech.test : demandÃ©e sans erreur. REDÃ‰MARRAGE Ã€ FAIRE Ã  la main.
+Compte utilisÃ© : NOVATECH\Administrator (mot de passe non journalisÃ©).
+
+NB : tant que PC-01 n'a pas redÃ©marrÃ© et qu'une session de domaine n'est pas ouverte, la jointure n'est pas vÃ©rifiÃ©e.

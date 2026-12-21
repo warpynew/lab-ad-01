@@ -1,0 +1,27 @@
+﻿M05 - Test d'effet : intrus dans Administrateurs - 18/12/2026 11:35:25 - machine : PC-01 - mode : MODIFICATION TEMPORAIRE
+
+=== Controles prealables ===
+Session : NOVATECH\Administrator
+GPO appliquee : GPO-C-AdminsLocaux-PC-01 (vu dans gpresult).
+Membres AVANT : NOVATECH\Domain Admins ; PC-01\Administrateur ; PC-01\sanchez
+
+=== 1. Creation de l'intrus (desactive) et ajout au groupe Administrateurs ===
+Compte cree : zz_intrus_m05 (desactive, sans mot de passe).
+Intrus present dans le groupe : OUI (attendu).
+Membres AVEC intrus : NOVATECH\Domain Admins ; PC-01\Administrateur ; PC-01\sanchez ; PC-01\zz_intrus_m05
+
+=== 2. gpupdate /force, puis surveillance du groupe ===
+Mise à jour de la stratégie... La mise à jour de la stratégie d'ordinateur s'est terminée sans erreur.
+RESULTAT : [CONFORME] Intrus RETIRE par la GPO (en environ 6 s apres le debut de gpupdate).
+Membres APRES gpupdate : NOVATECH\Domain Admins ; PC-01\Administrateur ; PC-01\sanchez
+[CONFORME] Toujours present : Administrateur
+[CONFORME] Toujours present : Domain Admins
+[CONFORME] Toujours present : sanchez
+
+=== NETTOYAGE ===
+Intrus deja absent du groupe.
+Compte zz_intrus_m05 supprime.
+Membres FINAUX : NOVATECH\Domain Admins ; PC-01\Administrateur ; PC-01\sanchez
+[CONFORME] zz_intrus_m05 n'existe plus.
+
+NB : ce test prouve (ou non) que la GPO retire un membre non prevu, au moment du gpupdate /force. Il ne teste pas les actualisations periodiques ni un redemarrage.

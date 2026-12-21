@@ -1,0 +1,139 @@
+﻿LAB-AD-01 / M01 (CHG-001) - verification de connectivite et de configuration de base
+Machine (nom attendu) : DC-01   |   Nom Windows : DC-01   |   IP indiquee : 10.20.0.10
+Date : 2026-11-28 00:22:33   |   PowerShell : 5.1.26100.7462
+Script en lecture seule. Ce fichier prouve l'etat de CETTE machine A CET INSTANT, rien d'autre.
+
+=== RESULTATS ===
+
+Section        Test                                    Attendu                                      Observe                                                                                                        Statut                     
+-------        ----                                    -------                                      -------                                                                                                        ------                     
+1-Identite     Nom de la machine                       DC-01                                        DC-01                                                                                                          CONFORME                   
+1-Identite     IP indiquee presente sur la machine     10.20.0.10                                   10.20.0.10                                                                                                     CONFORME                   
+1-Identite     Etat de l'adresse (conflit d'IP)        Preferred                                    Preferred                                                                                                      CONFORME                   
+1-Identite     Masque                                  /24                                          /24                                                                                                            CONFORME                   
+1-Identite     IP prevue pour DC-01                    10.20.0.10                                   10.20.0.10                                                                                                     CONFORME                   
+1-Identite     Passerelle par defaut                   10.20.0.1                                    10.20.0.1                                                                                                      CONFORME                   
+2-DNS          Serveur DNS configure sur la carte      127.0.0.1                                    127.0.0.1                                                                                                      CONFORME                   
+2-DNS          Resolution de ad.novatech.test          echec attendu en M01 (role DNS non installe) pas de reponse                                                                                                 PREVU (non testable en M01)
+2-DNS          Enregistrement SRV _ldap._tcp.dc._msdcs absent en M01                                pas de reponse                                                                                                 PREVU (non testable en M01)
+3-DHCP         DHCP client sur la carte                Disabled                                     Disabled                                                                                                       CONFORME                   
+3-DHCP         Role DHCP                               non installe en M01                          non installe                                                                                                   CONFORME                   
+3-DHCP         Role AD-Domain-Services                 non installe en M01                          non installe                                                                                                   CONFORME                   
+3-DHCP         Role DNS                                non installe en M01                          non installe                                                                                                   CONFORME                   
+3-DHCP         DHCP du LAN sur FW-01                   desactive                                    voir evidence/ (capture) - non teste par ce script                                                             INFO                       
+4-Connectivite Ping vers FW-01 10.20.0.1               reponse                                      Test-Connection: 2/2 reponses, moy 1 ms; Test-NetConnection PingSucceeded=True, source=10.20.0.10 (Ethernet)   CONFORME                   
+4-Connectivite Ping vers FS-01 10.20.0.20              reponse                                      Test-Connection: 2/2 reponses, moy 0,5 ms; Test-NetConnection PingSucceeded=True, source=10.20.0.10 (Ethernet) CONFORME                   
+4-Connectivite Ping vers PC-01 10.20.0.50              reponse                                      Test-Connection: 2/2 reponses, moy 1 ms; Test-NetConnection PingSucceeded=True, source=10.20.0.10 (Ethernet)   CONFORME                   
+4-Connectivite Ping vers Internet 8.8.8.8              reponse                                      Test-Connection: 2/2 reponses, moy 12 ms; Test-NetConnection PingSucceeded=True, source=10.20.0.10 (Ethernet)  CONFORME                   
+
+
+
+=== RESUME ===
+CONFORME     15
+INFO         1
+PREVU        2
+
+Legende : CONFORME = attendu et observe ; ECART = a corriger ou expliquer ; PREVU = non testable a ce stade (pas un echec) ;
+          INATTENDU = resultat different du M01 attendu, a examiner ; INFO = contexte, pas un test.
+
+=== SORTIES BRUTES ===
+--- ipconfig /all ---
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DC-01
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+   Physical Address. . . . . . . . . : 08-00-27-8B-6D-AE
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::8199:9e8c:46f9:9e75%3(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 10.20.0.10(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 10.20.0.1
+   DHCPv6 IAID . . . . . . . . . . . : 101187623
+   DHCPv6 Client DUID. . . . . . . . : 00-01-01-00-32-99-6D-AC-08-00-27-8B-6D-AE
+   DNS Servers . . . . . . . . . . . : 127.0.0.1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+--- Get-NetIPConfiguration ---
+
+
+InterfaceAlias       : Ethernet
+InterfaceIndex       : 3
+InterfaceDescription : Intel(R) PRO/1000 MT Desktop Adapter
+NetProfile.Name      : Network 3
+IPv4Address          : 10.20.0.10
+IPv6DefaultGateway   : 
+IPv4DefaultGateway   : 10.20.0.1
+DNSServer            : 127.0.0.1
+
+
+
+
+--- Get-DnsClientServerAddress (IPv4) ---
+
+InterfaceAlias              InterfaceIndex ServerAddresses
+--------------              -------------- ---------------
+Ethernet                                 3 {127.0.0.1}    
+Loopback Pseudo-Interface 1              1 {}             
+
+
+
+--- Get-NetConnectionProfile ---
+
+Name      InterfaceAlias NetworkCategory IPv4Connectivity
+----      -------------- --------------- ----------------
+Network 3 Ethernet                Public     LocalNetwork
+
+
+
+--- Test-NetConnection (ping, detail) ---
+
+
+ComputerName   : 10.20.0.1
+RemoteAddress  : 10.20.0.1
+InterfaceAlias : Ethernet
+SourceAddress  : 10.20.0.10
+PingSucceeded  : True
+
+ComputerName   : 10.20.0.20
+RemoteAddress  : 10.20.0.20
+InterfaceAlias : Ethernet
+SourceAddress  : 10.20.0.10
+PingSucceeded  : True
+
+ComputerName   : 10.20.0.50
+RemoteAddress  : 10.20.0.50
+InterfaceAlias : Ethernet
+SourceAddress  : 10.20.0.10
+PingSucceeded  : True
+
+ComputerName   : 8.8.8.8
+RemoteAddress  : 8.8.8.8
+InterfaceAlias : Ethernet
+SourceAddress  : 10.20.0.10
+PingSucceeded  : True
+
+
+
+
+--- arp -a ---
+
+Interface: 10.20.0.10 --- 0x3
+  Internet Address      Physical Address      Type
+  10.20.0.1             08-00-27-4f-87-ca     dynamic   
+  10.20.0.20            08-00-27-8c-4c-22     dynamic   
+  10.20.0.50            08-00-27-de-5c-0d     dynamic   
+  10.20.0.255           ff-ff-ff-ff-ff-ff     static    
+  224.0.0.22            01-00-5e-00-00-16     static    
+  224.0.0.251           01-00-5e-00-00-fb     static    
+  224.0.0.252           01-00-5e-00-00-fc     static    
+

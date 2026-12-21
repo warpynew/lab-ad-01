@@ -1,0 +1,160 @@
+﻿LAB-AD-01 / M04 - Verification de fin de phase - role PC - machine PC-01 - 17/12/2026 16:23:38
+Lecture seule : rien n'est modifie. Aucun mot de passe lu ni ecrit.
+
+=== 1. Appartenance au domaine ===
+
+Test                                                        Attendu          Obtenu           Statut  
+----                                                        -------          ------           ------  
+PartOfDomain                                                True             True             CONFORME
+Domaine                                                     ad.novatech.test ad.novatech.test CONFORME
+Nom de la machine                                           PC-01            PC-01            CONFORME
+Role (1 = poste membre du domaine)                          1                1                CONFORME
+Canal securise avec le domaine (Test-ComputerSecureChannel) True             True             CONFORME
+
+=== 2. Session ouverte ===
+
+Test                                          Attendu           Obtenu                                                                                                                                  
+----                                          -------           ------                                                                                                                                  
+whoami : compte de domaine                    NOVATECH\<compte> novatech\administrator                                                                                                                  
+USERDOMAIN                                    -                 NOVATECH                                                                                                                                
+LOGONSERVER (DC qui a authentifie la session) \\DC-01           \\DC-01                                                                                                                                 
+SID de l'utilisateur                          -                 "novatech\administrator","S-1-5-21-1785944829-2085781583-2673678039-500"                                                                
+Groupes de domaine dans le jeton              -                 NOVATECH\Domain Admins, NOVATECH\Group Policy Creator Owners, NOVATECH\Schema Admins, NOVATECH\Enterprise Admins, NOVATECH\Denied RODC  
+                                                                Password Replication Group                                                                                                              
+Session avec un des 15 comptes de M03         -                 volontairement non testee (decision du 17/12/2026 : pas de changement de mot de passe)
+
+=== 3. Configuration IP / DHCP recue ===
+
+Test                            Attendu          Obtenu                                    Statut  
+----                            -------          ------                                    ------  
+DHCP active                     True             True                                      CONFORME
+Serveur DHCP                    10.20.0.10       10.20.0.10                                CONFORME
+Adresse (plage 10.20.0.100-199) 10.20.0.100-199  10.20.0.100                               CONFORME
+Passerelle                      10.20.0.1        10.20.0.1                                 CONFORME
+DNS (DC-01 seul)                10.20.0.10       10.20.0.10                                CONFORME
+Suffixe DNS                     ad.novatech.test ad.novatech.test                          CONFORME
+Bail obtenu / expire            -                12/17/2026 14:21:58 / 12/25/2026 14:21:58 INFO
+
+=== 4. Contact avec DC-01 ===
+
+Test                        Attendu Obtenu                 Statut  
+----                        ------- ------                 ------  
+nltest /dsgetdc : DC trouve DC-01   DC-01.ad.novatech.test CONFORME
+Port TCP 53 de DC-01        ouvert  ouvert                 CONFORME
+Port TCP 88 de DC-01        ouvert  ouvert                 CONFORME
+Port TCP 389 de DC-01       ouvert  ouvert                 CONFORME
+Port TCP 445 de DC-01       ouvert  ouvert                 CONFORME
+
+=== 5. Temps ===
+
+Test                                             Attendu         Obtenu                 Statut  
+----                                             -------         ------                 ------  
+Ecart avec DC-01 (limite 120 s ; Kerberos 300 s) |ecart| < 120 s 6,238 s                CONFORME
+Source de temps de PC-01 (w32tm /query /source)  -               DC-01.ad.novatech.test INFO
+
+Bilan : CONFORME : 19 | INFO : 5 | NON TESTE : 1
+Rappel : CONFORME ne prouve que ce qui est teste ; NON TESTE n'est pas un succes.
+
+
+===== Annexe : preuves demandees par le README (M04) =====
+
+--- ipconfig /all ---
+
+Configuration IP de Windows
+
+   Nom de l'hôte . . . . . . . . . . : PC-01
+   Suffixe DNS principal . . . . . . : ad.novatech.test
+   Type de noeud. . . . . . . . . .  : Hybride
+   Routage IP activé . . . . . . . . : Non
+   Proxy WINS activé . . . . . . . . : Non
+   Liste de recherche du suffixe DNS.: ad.novatech.test
+
+Carte Ethernet Ethernet :
+
+   Suffixe DNS propre à la connexion. . . : ad.novatech.test
+   Description. . . . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+   Adresse physique . . . . . . . . . . . : 08-00-27-DE-5C-0D
+   DHCP activé. . . . . . . . . . . . . . : Oui
+   Configuration automatique activée. . . : Oui
+   Adresse IPv6 de liaison locale. . . . .: fe80::8d61:4732:222a:bad5%5(préféré) 
+   Adresse IPv4. . . . . . . . . . . . . .: 10.20.0.100(préféré) 
+   Masque de sous-réseau. . . . . . . . . : 255.255.255.0
+   Bail obtenu. . . . . . . . . . . . . . : jeudi 17 décembre 2026 14:21:58
+   Bail expirant. . . . . . . . . . . . . : vendredi 25 décembre 2026 14:21:24
+   Passerelle par défaut. . . . . . . . . : 10.20.0.1
+   Serveur DHCP . . . . . . . . . . . . . : 10.20.0.10
+   IAID DHCPv6 . . . . . . . . . . . : 101187623
+   DUID de client DHCPv6. . . . . . . . : 00-01-00-01-32-9A-0B-0A-08-00-27-DE-5C-0D
+   Serveurs DNS. . .  . . . . . . . . . . : 10.20.0.10
+   NetBIOS sur Tcpip. . . . . . . . . . . : Activé
+
+--- whoami /all ---
+
+Informations sur l'utilisateur
+------------------------
+
+Nom d'utilisateur      SID                                          
+====================== =============================================
+novatech\administrator S-1-5-21-1785944829-2085781583-2673678039-500
+
+
+Informations de groupe
+----------------------
+
+Nom du groupe                                         Type              SID                                           Attributs                                                                   
+===================================================== ================= ============================================= ============================================================================
+Tout le monde                                         Groupe bien connu S-1-1-0                                       Groupe obligatoire, Activé par défaut, Groupe activé                        
+BUILTIN\Utilisateurs                                  Alias             S-1-5-32-545                                  Groupe obligatoire, Activé par défaut, Groupe activé                        
+BUILTIN\Administrateurs                               Alias             S-1-5-32-544                                  Groupe obligatoire, Activé par défaut, Groupe activé, Propriétaire du groupe
+AUTORITE NT\INTERACTIF                                Groupe bien connu S-1-5-4                                       Groupe obligatoire, Activé par défaut, Groupe activé                        
+OUVERTURE DE SESSION DE CONSOLE                       Groupe bien connu S-1-2-1                                       Groupe obligatoire, Activé par défaut, Groupe activé                        
+AUTORITE NT\Utilisateurs authentifiés                 Groupe bien connu S-1-5-11                                      Groupe obligatoire, Activé par défaut, Groupe activé                        
+AUTORITE NT\Cette organisation                        Groupe bien connu S-1-5-15                                      Groupe obligatoire, Activé par défaut, Groupe activé                        
+LOCAL                                                 Groupe bien connu S-1-2-0                                       Groupe obligatoire, Activé par défaut, Groupe activé                        
+NOVATECH\Domain Admins                                Groupe            S-1-5-21-1785944829-2085781583-2673678039-512 Groupe obligatoire, Activé par défaut, Groupe activé                        
+NOVATECH\Group Policy Creator Owners                  Groupe            S-1-5-21-1785944829-2085781583-2673678039-520 Groupe obligatoire, Activé par défaut, Groupe activé                        
+NOVATECH\Schema Admins                                Groupe            S-1-5-21-1785944829-2085781583-2673678039-518 Groupe obligatoire, Activé par défaut, Groupe activé                        
+NOVATECH\Enterprise Admins                            Groupe            S-1-5-21-1785944829-2085781583-2673678039-519 Groupe obligatoire, Activé par défaut, Groupe activé                        
+Identité déclarée par une autorité d'authentification Groupe bien connu S-1-18-1                                      Groupe obligatoire, Activé par défaut, Groupe activé                        
+NOVATECH\Denied RODC Password Replication Group       Alias             S-1-5-21-1785944829-2085781583-2673678039-572 Groupe obligatoire, Activé par défaut, Groupe activé, Groupe local          
+Étiquette obligatoire\Niveau obligatoire élevé        Nom               S-1-16-12288                                                                                                              
+
+
+Informations de privilèges
+----------------------
+
+Nom de privilège                          Description                                                                        État     
+========================================= ================================================================================== =========
+SeIncreaseQuotaPrivilege                  Ajuster les quotas de mémoire pour un processus                                    Désactivé
+SeSecurityPrivilege                       Gérer le journal d'audit et de sécurité                                            Désactivé
+SeTakeOwnershipPrivilege                  Prendre possession de fichiers ou d'autres objets                                  Désactivé
+SeLoadDriverPrivilege                     Charger et décharger les pilotes de périphériques                                  Désactivé
+SeSystemProfilePrivilege                  Performance système du profil                                                      Désactivé
+SeSystemtimePrivilege                     Modifier l'heure système                                                           Désactivé
+SeProfileSingleProcessPrivilege           Processus unique du profil                                                         Désactivé
+SeIncreaseBasePriorityPrivilege           Augmenter la priorité de planification                                             Désactivé
+SeCreatePagefilePrivilege                 Créer un fichier d'échange                                                         Désactivé
+SeBackupPrivilege                         Sauvegarder les fichiers et les répertoires                                        Désactivé
+SeRestorePrivilege                        Restaurer les fichiers et les répertoires                                          Désactivé
+SeShutdownPrivilege                       Arrêter le système                                                                 Désactivé
+SeDebugPrivilege                          Déboguer les programmes                                                            Activé   
+SeSystemEnvironmentPrivilege              Modifier les valeurs de l'environnement du microprogramme                          Désactivé
+SeChangeNotifyPrivilege                   Contourner la vérification de parcours                                             Activé   
+SeRemoteShutdownPrivilege                 Forcer l'arrêt à partir d'un système distant                                       Désactivé
+SeUndockPrivilege                         Retirer l'ordinateur de la station d'accueil                                       Désactivé
+SeManageVolumePrivilege                   Effectuer les tâches de maintenance de volume                                      Désactivé
+SeImpersonatePrivilege                    Emprunter l'identité d'un client après l'authentification                          Activé   
+SeCreateGlobalPrivilege                   Créer des objets globaux                                                           Activé   
+SeIncreaseWorkingSetPrivilege             Augmenter une plage de travail de processus                                        Désactivé
+SeTimeZonePrivilege                       Changer le fuseau horaire                                                          Désactivé
+SeCreateSymbolicLinkPrivilege             Créer des liens symboliques                                                        Désactivé
+SeDelegateSessionUserImpersonatePrivilege Obtenir un jeton d'emprunt d'identité pour un autre utilisateur de la même session Désactivé
+
+
+INFORMATIONS SUR LES REVENDICATIONS DE L'UTILISATEUR
+----------------------------------------------------
+
+Revendications d'utilisateur inconnues.
+
+La prise en charge Kerberos pour le contrôle d'accès dynamique sur ce périphérique a été désactivé.
+

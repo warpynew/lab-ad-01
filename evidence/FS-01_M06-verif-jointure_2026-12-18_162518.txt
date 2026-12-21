@@ -1,0 +1,42 @@
+﻿M06 - Verification de la jointure - role FS - 18/12/2026 16:25:18 - machine : FS-01
+Lecture seule : rien n'est modifie. Aucun mot de passe lu ni ecrit.
+
+=== 1. Appartenance au domaine ===
+CONFORME : FS-01 fait partie du domaine (PartOfDomain=True ; domaine=ad.novatech.test)
+CONFORME : Domaine attendu (ad.novatech.test)
+Dernier demarrage : 12/18/2026 16:16:55
+
+=== 2. Canal securise avec le domaine ===
+CONFORME : Test-ComputerSecureChannel (True)
+Flags: 400000b0 HAS_IP  HAS_TIMESERV  Authentication Service: Netlogon
+Trusted DC Name \\DC-01.ad.novatech.test 
+Trusted DC Connection Status Status = 0 0x0 NERR_Success
+Trust Verification Status = 0 0x0 NERR_Success
+The command completed successfully
+
+=== 3. DNS : FS-01 se resout-il ? ===
+CONFORME : fs-01.ad.novatech.test resolu (10.20.0.20)
+
+=== 4. Heure ===
+Source de temps : DC-01.ad.novatech.test
+CONFORME : Ecart avec DC-01 sous 120 s (-24,549 s (Kerberos tolere 300 s))
+
+=== 5. Groupe local Administrators (lecture) ===
+Alias name     Administrators
+Comment        Administrators have complete and unrestricted access to the computer/domain
+
+Members
+
+-------------------------------------------------------------------------------
+Administrator
+NOVATECH\Domain Admins
+The command completed successfully.
+CONFORME : Domain Admins dans le groupe local (attendu apres jointure)
+
+=== 6. Profil reseau et session ===
+Profil : Ethernet = DomainAuthenticated ; ad.novatech.test
+Session : fs-01\administrator
+
+=== Resume ===
+CONFORME : 6 ; ECART : 0
+Ces controles lisent l'etat. Ils ne prouvent rien sur les partages (a venir).

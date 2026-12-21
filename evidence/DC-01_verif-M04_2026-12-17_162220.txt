@@ -1,0 +1,45 @@
+﻿LAB-AD-01 / M04 - Verification de fin de phase - role DC - machine DC-01 - 17/12/2026 16:22:28
+Lecture seule : rien n'est modifie. Aucun mot de passe lu ni ecrit.
+
+=== 1. Objet ordinateur PC-01 dans l'annuaire ===
+
+Test                                   Attendu                                Obtenu                                                                                    Statut  
+----                                   -------                                ------                                                                                    ------  
+Objet PC-01                            present                                present                                                                                   CONFORME
+DistinguishedName                      -                                      CN=PC-01,CN=Computers,DC=ad,DC=novatech,DC=test                                           INFO    
+Emplacement (conteneur ou OU)          CN=Computers,DC=ad,DC=novatech,DC=test CN=Computers,DC=ad,DC=novatech,DC=test                                                    CONFORME
+Compte active                          True                                   True                                                                                      CONFORME
+Nom DNS                                pc-01.ad.novatech.test                 PC-01.ad.novatech.test                                                                    CONFORME
+Systeme / cree le / derniere ouverture -                                      Version d’évaluation de Windows 10 Entreprise / 12/17/2026 14:20:12 / 12/17/2026 14:20:12 INFO    
+Membre de Domain Computers             True                                   Domain Computers                                                                          CONFORME
+
+=== 2. DHCP sur DC-01 ===
+
+Test                           Attendu          Obtenu                                                                Statut  
+----                           -------          ------                                                                ------  
+Service DHCPServer             Running          Running                                                               CONFORME
+Serveur autorise dans AD       1                1                                                                     CONFORME
+Etendue 10.20.0.100-199 active Active           10.20.0.100-10.20.0.199 Active                                        CONFORME
+Option 3 (routeur)             10.20.0.1        10.20.0.1                                                             CONFORME
+Option 6 (DNS)                 10.20.0.10       10.20.0.10                                                            CONFORME
+Option 15 (suffixe)            ad.novatech.test ad.novatech.test                                                      CONFORME
+Bail DHCP au nom de PC-01      1 bail           1 bail(s)                                                             CONFORME
+Bail                           -                10.20.0.100 ; 08-00-27-de-5c-0d ; Active ; expire 12/25/2026 14:21:28 INFO
+
+=== 3. DNS : enregistrement de PC-01 ===
+
+Test                      Attendu                         Obtenu      Statut  
+----                      -------                         ------      ------  
+Enregistrement A de PC-01 present (mise a jour dynamique) 10.20.0.100 CONFORME
+
+=== 4. Temps et compte administrateur ===
+
+Test                                                    Attendu Obtenu                                             Statut   
+----                                                    ------- ------                                             ------   
+Source de temps de DC-01                                -       Local CMOS Clock                                   INFO     
+Administrator : actif / verrouille / derniere ouverture -       True / False / 12/15/2026 16:27:53                 INFO     
+Session avec un des 15 comptes de M03                   -       volontairement non testee (decision du 17/12/2026) NON TESTE
+
+Bilan : CONFORME : 13 | INFO : 5 | NON TESTE : 1
+Rappel : CONFORME ne prouve que ce qui est teste ; NON TESTE n'est pas un succes.
+

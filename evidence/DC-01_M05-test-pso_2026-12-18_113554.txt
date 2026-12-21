@@ -1,0 +1,32 @@
+﻿M05 - Test d'effet PSO - 18/12/2026 11:35:54 - machine : DC-01 - mode : MODIFICATION TEMPORAIRE
+
+=== Controles prealables ===
+PSO : PSO-Utilisateurs-Services ; longueur minimale 9 ; seuil de verrouillage 5 ; blocage 15 min.
+OU : OU=Informatique,DC=ad,DC=novatech,DC=test ; groupe : GG_Informatique
+
+=== 1. Creation du compte de test ===
+Compte cree : zz.test.pso (mot de passe aleatoire, non affiche) ; ajoute a GG_Informatique.
+[CONFORME] Politique effective : PSO-Utilisateurs-Services (longueur 9, seuil 5)
+
+=== 2. TEST A : refus d'un mot de passe de 8 caracteres, acceptation de 9 ===
+[CONFORME] Mot de passe de 8 caracteres REFUSE par l'annuaire. Message : The password does not meet the length, complexity, or history requirement of the domain.
+[CONFORME] Mot de passe de 9 caracteres ACCEPTE.
+
+=== 3. TEST B : 5 echecs d'authentification -> verrouillage ===
+Echec n1 : authentification acceptee = False ; badPwdCount = 1 ; LockedOut = False
+Echec n2 : authentification acceptee = False ; badPwdCount = 2 ; LockedOut = False
+Echec n3 : authentification acceptee = False ; badPwdCount = 3 ; LockedOut = False
+Echec n4 : authentification acceptee = False ; badPwdCount = 4 ; LockedOut = False
+Echec n5 : authentification acceptee = False ; badPwdCount = 5 ; LockedOut = True
+[CONFORME] Compte verrouille a l'echec n5 (seuil 5), pas avant.
+
+=== 4. Deblocage et authentification normale ===
+Apres Unlock-ADAccount : LockedOut = False
+[CONFORME] Authentification avec le bon mot de passe : reussie apres deblocage.
+
+=== NETTOYAGE ===
+Compte zz.test.pso supprime.
+[CONFORME] zz.test.pso n'existe plus.
+Membres de GG_Informatique apres nettoyage : 4
+
+NB : le test porte sur un compte jetable. Il prouve (ou non) le refus du mot de passe court et le verrouillage au seuil ; il ne teste pas la duree de blocage de 15 minutes (deblocage manuel).
