@@ -1,0 +1,15 @@
+Nom,Etendue,Description
+GG_Direction,Global,Personnes du service Direction
+GG_RH,Global,Personnes du service RH
+GG_Comptabilite,Global,Personnes du service Comptabilité
+GG_Commercial,Global,Personnes du service Commercial
+GG_Informatique,Global,Personnes du service Informatique
+DL_RH_RW,DomainLocal,Modification sur \\FS-01\RH
+DL_RH_R,DomainLocal,Lecture sur \\FS-01\RH
+DL_Compta_RW,DomainLocal,Modification sur \\FS-01\Compta
+DL_Compta_R,DomainLocal,Lecture sur \\FS-01\Compta
+DL_Direction_RW,DomainLocal,Modification sur \\FS-01\Direction
+DL_Commercial_RW,DomainLocal,Modification sur \\FS-01\Commercial
+DL_Commercial_R,DomainLocal,Lecture sur \\FS-01\Commercial
+DL_Informatique_RW,DomainLocal,Modification sur \\FS-01\Informatique
+DL_Commun_RW,DomainLocal,Modification sur \\FS-01\Commun

@@ -1,0 +1,14 @@
+GroupeDL,MembreGG
+DL_RH_RW,GG_RH
+DL_RH_R,GG_Direction
+DL_Compta_RW,GG_Comptabilite
+DL_Compta_R,GG_Direction
+DL_Direction_RW,GG_Direction
+DL_Commercial_RW,GG_Commercial
+DL_Commercial_R,GG_Direction
+DL_Informatique_RW,GG_Informatique
+DL_Commun_RW,GG_Direction
+DL_Commun_RW,GG_RH
+DL_Commun_RW,GG_Comptabilite
+DL_Commun_RW,GG_Commercial
+DL_Commun_RW,GG_Informatique
